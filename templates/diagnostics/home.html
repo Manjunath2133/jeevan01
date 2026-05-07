@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="text-align: center; padding: 4rem 2rem;">
+    <h1 style="font-size: 3rem; margin-bottom: 1rem;">Clinical Diagnostic Support</h1>
+    <p style="color: var(--text-dim); font-size: 1.25rem; max-width: 800px; margin: 0 auto 2.5rem;">
+        Utilizing state-of-the-art Machine Learning to assist in differentiating between 
+        <strong>Myalgic Encephalomyelitis (ME/CFS)</strong> and <strong>Clinical Depression</strong>.
+    </p>
+    <div style="display: flex; gap: 1.5rem; justify-content: center;">
+        <a href="{% url 'predict' %}" class="btn btn-primary" style="font-size: 1.125rem; padding: 1rem 2rem;">Start New Assessment</a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+    <div class="glass-card">
+        <h3>Multi-Model Analysis</h3>
+        <p style="color: var(--text-dim);">We compare results from 4 distinct algorithms including Random Forest and SVM to ensure the highest diagnostic accuracy.</p>
+    </div>
+    <div class="glass-card">
+        <h3>Clinical Precision</h3>
+        <p style="color: var(--text-dim);">Our models are trained on comprehensive datasets including PEM, PHQ-9 scores, and physiological fatigue markers.</p>
+    </div>
+    <div class="glass-card">
+        <h3>Instant Insights</h3>
+        <p style="color: var(--text-dim);">Get immediate predictions and see how different algorithms perform on your specific clinical profile.</p>
+    </div>
+</div>
+{% endblock %}

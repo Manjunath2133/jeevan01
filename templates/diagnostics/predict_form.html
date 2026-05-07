@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card">
+    <h2>Patient Clinical Assessment</h2>
+    <p style="color: var(--text-dim); margin-bottom: 2rem;">Please fill in all clinical and demographic details for the machine learning prediction.</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <h4 style="margin-bottom: 1rem; color: var(--primary);">Demographics</h4>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="age" class="form-control" required min="1" max="120" value="35">
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" class="form-control">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Non-binary">Non-binary</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Work Status</label>
+                <select name="work_status" class="form-control">
+                    <option value="Working">Working</option>
+                    <option value="Partially working">Partially working</option>
+                    <option value="Not working">Not working</option>
+                </select>
+            </div>
+        </div>
+
+        <h4 style="margin-bottom: 1rem; color: var(--primary); margin-top: 2rem;">Hallmark Symptoms</h4>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Fatigue Severity Score (0-10)</label>
+                <input type="range" name="fatigue_severity_scale_score" class="form-control" min="0" max="10" step="0.1" value="7.0" oninput="this.nextElementSibling.value = this.value">
+                <output style="display: block; text-align: center; margin-top: 0.5rem;">7.0</output>
+            </div>
+            <div class="form-group">
+                <label>PHQ-9 Depression Score (0-27)</label>
+                <input type="number" name="depression_phq9_score" class="form-control" min="0" max="27" value="12">
+            </div>
+            <div class="form-group">
+                <label>PEM Present?</label>
+                <select name="pem_present" class="form-control">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>PEM Duration (Hours)</label>
+                <input type="number" name="pem_duration_hours" class="form-control" min="0" value="24">
+            </div>
+        </div>
+
+        <h4 style="margin-bottom: 1rem; color: var(--primary); margin-top: 2rem;">Additional Features</h4>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Sleep Quality Index (1-10)</label>
+                <input type="number" name="sleep_quality_index" class="form-control" min="1" max="10" step="0.1" value="4.5">
+            </div>
+            <div class="form-group">
+                <label>Brain Fog Level (1-10)</label>
+                <input type="number" name="brain_fog_level" class="form-control" min="1" max="10" step="0.1" value="6.0">
+            </div>
+            <div class="form-group">
+                <label>Physical Pain Score (1-10)</label>
+                <input type="number" name="physical_pain_score" class="form-control" min="1" max="10" step="0.1" value="5.0">
+            </div>
+            <div class="form-group">
+                <label>Stress Level (1-10)</label>
+                <input type="number" name="stress_level" class="form-control" min="1" max="10" step="0.1" value="5.0">
+            </div>
+            <div class="form-group">
+                <label>Hours of Sleep per Night</label>
+                <input type="number" name="hours_of_sleep_per_night" class="form-control" min="0" max="24" step="0.5" value="6.5">
+            </div>
+            <div class="form-group">
+                <label>Social Activity Level</label>
+                <select name="social_activity_level" class="form-control">
+                    <option value="Very low">Very low</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Exercise Frequency</label>
+                <select name="exercise_frequency" class="form-control">
+                    <option value="Never">Never</option>
+                    <option value="Rarely">Rarely</option>
+                    <option value="Sometimes">Sometimes</option>
+                    <option value="Often">Often</option>
+                    <option value="Daily">Daily</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Meditation / Mindfulness</label>
+                <select name="meditation_or_mindfulness" class="form-control">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.25rem;">Predict Diagnosis</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="results-grid">
+    <div class="glass-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+        <h2 style="color: var(--text-dim);">Predicted Diagnosis</h2>
+        <div style="font-size: 3.5rem; font-weight: 800; background: linear-gradient(to right, #818cf8, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 1rem 0;">
+            {{ final_prediction }}
+        </div>
+        <p style="color: var(--text-dim); margin-top: 1rem;">Based on the <strong>{{ best_model }}</strong> algorithm</p>
+        
+        <div style="margin-top: 2rem; width: 100%; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+            <h4 style="margin-bottom: 1rem;">Algorithm Predictions</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                {% for model, pred in predictions.items %}
+                <div style="background: rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 0.5rem;">
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">{{ model }}</div>
+                    <div style="font-weight: 600;">{{ pred }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <h3>Algorithm Performance</h3>
+        <p style="color: var(--text-dim); margin-bottom: 1.5rem;">Comparison of training accuracies across all implemented models.</p>
+        
+        <canvas id="accuracyChart" height="200"></canvas>
+        
+        <table class="accuracy-table">
+            <thead>
+                <tr>
+                    <th>Algorithm</th>
+                    <th>Training Accuracy</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for model, acc in accuracies.items %}
+                <tr {% if model == best_model %}class="best-algo"{% endif %}>
+                    <td>{{ model }}</td>
+                    <td>{{ acc|floatformat:4 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="{% url 'predict' %}" class="btn btn-primary">Run Another Diagnosis</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('accuracyChart').getContext('2d');
+    const labels = [{% for model in accuracies.keys %}"{{ model }}",{% endfor %}];
+    const data = [{% for acc in accuracies.values %}{{ acc }},{% endfor %}];
+    
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Accuracy Score',
+                data: data,
+                backgroundColor: 'rgba(99, 102, 241, 0.5)',
+                borderColor: 'rgba(99, 102, 241, 1)',
+                borderWidth: 1,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 1,
+                    ticks: { color: '#94a3b8' },
+                    grid: { color: 'rgba(255,255,255,0.1)' }
+                },
+                x: {
+                    ticks: { color: '#94a3b8' },
+                    grid: { display: false }
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+{% endblock %}
